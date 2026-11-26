@@ -1,0 +1,19 @@
+<?php
+require 'conexion.php';
+
+$id = $_GET['id'];
+
+$stmt = mysqli_prepare($conexion, 'SELECT * FROM jugadores WHERE id = ?');
+mysqli_stmt_bind_param($stmt, 'i', $id);
+mysqli_stmt_execute($stmt);
+$resultado = mysqli_stmt_get_result($stmt);
+$fila  = mysqli_fetch_assoc($resultado);
+
+if (!$fila) {
+    die('No existe esa película.');
+}
+?>
+<h1><?php echo $fila['nombre']; ?></h1>
+<p>Foto:</p>
+<img src="<?php echo $fila['foto']; ?>">
+<p><a href="home.php">← Volver al listado</a></p>

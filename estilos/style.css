@@ -14,6 +14,10 @@ footer {
     color: azure;
 }
 
+article{
+    background-color: rgb(176, 154, 126);
+}
+
 #formulario{
     display: flex;
     justify-content: center;
@@ -48,4 +52,11 @@ footer {
 .tex1{
     background-color: rgb(200, 183, 171);
     padding: 10px;
+}
+
+.aviso {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 10px 14px;
+  margin: 16px 0;
 }

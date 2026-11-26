@@ -35,14 +35,20 @@ cartelera (foreach sobre datos.php) -> click -> ficha (lookup) ejemplo
 - [+] Login + sesion + proteccion
 - [+] Includes + navegacion
 - [+] Cartelera (foreach)
-- [-] Ficha (lookup)
+- [+] Ficha (lookup)
 - [+] Tabla MySQL (CREATE + INSERT + SELECT)
 - [+] Repositorio actualizado
 
 ## 6. Proximas etapas
-- [-] Segunda entidad y su relacion (claves foraneas + diagrama ER)
-- [-] Conexion PHP-MySQL: leer la tabla desde el sitio (CRUD)
+- [+] Segunda entidad y su relacion (claves foraneas + diagrama ER)
+- [+] Conexion PHP-MySQL: leer la tabla desde el sitio (CRUD)
 - [-] Login real (usuarios en la base) y validaciones
 - [-] Pruebas y documentacion final + defensa
 
+# Ayuda
+
 Ctrl + Shift + V: vista previa --- Ctrl + K, V: vista previa y editor a la vez 
+
+git add .
+git commit -m "Texto de ejemplo"
+git push

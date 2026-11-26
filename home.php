@@ -14,6 +14,7 @@ if ($_SESSION["nombre"]==null && $_SESSION["apellido"]==null){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="iconos/carga.gif">
+    <link rel="stylesheet" href="estilos/style.css">
     <title>Document</title>
 </head>
 <?php include'includes/header.php' ?>
@@ -23,6 +24,16 @@ if ($_SESSION["nombre"]==null && $_SESSION["apellido"]==null){
     apellido:<?php echo $_SESSION["apellido"];?><br>
     </div>
 </body>
+
+<?php
+$aviso = $_GET['ok'] ?? '';
+
+if ($aviso === 'guardado') { echo '<p class="aviso">Los cambios se guardaron.</p>'; }
+if ($aviso === 'borrado')  { echo '<p class="aviso">La fila se borró.</p>'; }
+?>
+
+<?php include'cartelera.php'?>
+
 <?php include'formulario.php'?>
 <a href="logout.php">salir</a>
 <?php include'includes/footer.php'?>
