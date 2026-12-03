@@ -2,7 +2,7 @@
 
 $id = $_GET['id'];
 
-$stmt = mysqli_prepare($conexion, 'SELECT * FROM jugadores WHERE id = ?');
+$stmt = mysqli_prepare($conexion, 'SELECT * FROM usuarios WHERE id = ?');
 mysqli_stmt_bind_param($stmt, 'i', $id);
 mysqli_stmt_execute($stmt);
 $resultado = mysqli_stmt_get_result($stmt);

@@ -8,12 +8,12 @@
 </head>
 <body>
     <div id="formulario">
-    <form action="login.php" method="post" >
-        <div class="form-control">
+    <form action="login.php" method="post">
+        <div>
             <label>email</label>
-            <input type="email" name="email" placeholder="ingrese un email" required>
+            <input type="text" name="email" placeholder="ingrese un email" required>
         </div>
-        <div class="form-control">
+        <div>
             <label>clave</label>
             <input type="password" name="clave" placeholder="ingrese contraseña" required> 
         </div>

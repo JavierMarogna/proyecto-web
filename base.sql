@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 06-11-2026 a las 20:29:47
+-- Tiempo de generación: 03-12-2026 a las 21:16:47
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.5.12
 
@@ -30,37 +30,10 @@ SET time_zone = "+00:00";
 CREATE TABLE `calificaciones` (
   `id` int(11) NOT NULL,
   `opinion` varchar(300) DEFAULT NULL,
-  `calificacion` int(1) NOT NULL,
-  `jugador_id` int(11) NOT NULL,
+  `calificacion` tinyint(1) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
   `juego_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `calificaciones`
---
-
-INSERT INTO `calificaciones` (`id`, `opinion`, `calificacion`, `jugador_id`, `juego_id`) VALUES
-(2, 'fish', 80, 5, 3);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `creadores`
---
-
-CREATE TABLE `creadores` (
-  `id` int(11) NOT NULL,
-  `nombre` varchar(50) NOT NULL,
-  `foto` varchar(400) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `creadores`
---
-
-INSERT INTO `creadores` (`id`, `nombre`, `foto`) VALUES
-(1, '*pone un nombre de ejemplo*', ''),
-(2, 'ralsi', '');
 
 -- --------------------------------------------------------
 
@@ -78,10 +51,12 @@ CREATE TABLE `generos` (
 --
 
 INSERT INTO `generos` (`id`, `nombre`) VALUES
-(1, 'Plataformas'),
-(2, 'Educativo'),
-(3, 'Puzzles'),
-(4, 'Roguelike');
+(1, NULL),
+(2, 'puzzles'),
+(3, 'roguelike'),
+(4, 'plataformas'),
+(5, 'sandbox'),
+(6, 'carreras');
 
 -- --------------------------------------------------------
 
@@ -92,43 +67,43 @@ INSERT INTO `generos` (`id`, `nombre`) VALUES
 CREATE TABLE `juegos` (
   `id` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
-  `portada` varchar(400) DEFAULT NULL,
+  `portada` varchar(400) NOT NULL DEFAULT 'iconos/caratula.gif',
   `ruta` varchar(400) NOT NULL,
   `descripcion` varchar(400) DEFAULT NULL,
   `genero1_id` int(11) NOT NULL,
   `genero2_id` int(11) DEFAULT NULL,
-  `creador_id` int(11) NOT NULL
+  `usuario_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `juegos`
 --
 
-INSERT INTO `juegos` (`id`, `nombre`, `portada`, `ruta`, `descripcion`, `genero1_id`, `genero2_id`, `creador_id`) VALUES
-(3, 'Tic pixel dungeon', 'a', 'a', 'Flechas = moverse - atacar', 4, NULL, 1);
+INSERT INTO `juegos` (`id`, `nombre`, `portada`, `ruta`, `descripcion`, `genero1_id`, `genero2_id`, `usuario_id`) VALUES
+(1, 'Tmod', 'iconos/caratula.gif', 'juegos/Tmod/index.html', 'v = volar _ shift = correr _ 1 al 9 = crear bloques _ z = destruir bloques _ tab = ver estadisticas', 5, NULL, 1);
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `jugadores`
+-- Estructura de tabla para la tabla `usuarios`
 --
 
-CREATE TABLE `jugadores` (
+CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `nombre` varchar(50) NOT NULL,
-  `foto` varchar(400) DEFAULT NULL
+  `foto` varchar(400) NOT NULL DEFAULT 'iconos/perfil.gif',
+  `rol` tinyint(1) NOT NULL DEFAULT 0,
+  `clave` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Volcado de datos para la tabla `jugadores`
+-- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `jugadores` (`id`, `nombre`, `foto`) VALUES
-(1, 'vijuan', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpp2mL5VKedNC1sm7Sy-a1YKmQrlvR0oqlfUAggUWKBA&s=10'),
-(2, 'DonBromitas123', ''),
-(3, 'egjerkgjag-av.,zk<<gkr.-lwwle,vel,lsgge+´+´4309', ''),
-(4, 'The original       starwalker', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrNPpnKbkRDqhhjNeJdREYM055w7zisMI-QAwe47me3Q&s=10'),
-(5, 'fish', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj1oSBicaYfdzfJt597zbcunlaGEwUWgx_m-lsIzsdBQ&s=10');
+INSERT INTO `usuarios` (`id`, `nombre`, `foto`, `rol`, `clave`) VALUES
+(1, 'Cyan', 'iconos/perfil.gif', 1, '$2y$12$qz6aKWK92lRczw6U44/T8u9Lv9UAI2LO7ESvf8vlKCh2WuzUgMS3m'),
+(4, 'a', 'iconos/perfil.gif', 0, '$2y$12$mXi7cg9IyBMPaS/ggpFzY.cFY/OVVRLNbxZuWReY47muDXlFgerae'),
+(5, 'as', 'https://www.google.com/search?q=img+html&sca_esv=07fdf34ac10a732f&rlz=1C1PNGE_enAR1119AR1119&sxsrf=AKL5yDiwTO8k0SZFMSlr6hhmGic51Xg6Tg%3A1796318290376&ei=UqQRa5XHFqaQ1sQPv6-G0QU&biw=1657&bih=799&oq=img+&gs_lp=Egxnd3Mtd2l6LXNlcnAiBGltZyAqCggBGIAEGIoFGEMyChAAGIAEGIoFGEMyChAAGIAEGIoFGEMyChAAGIAEGIoFGEMyChAAGIAEGIoFGEMyCxAuGIAEGMcBGNEDMgUQABiABDIHEAAYgAQYCjIFEAAYgAQyBxAAGIAEGAoyBxAAGIAEGApIgyxQ3AZYuRtw', 0, '$2y$12$9p1rb7yLW7Rt0CzW5dAQMuEfKv2NrTQMz1.isf0GsZEZ5uz5iXGdO');
 
 --
 -- Índices para tablas volcadas
@@ -139,14 +114,8 @@ INSERT INTO `jugadores` (`id`, `nombre`, `foto`) VALUES
 --
 ALTER TABLE `calificaciones`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `jugador_id` (`jugador_id`),
+  ADD KEY `usuario_id` (`usuario_id`),
   ADD KEY `juego_id` (`juego_id`);
-
---
--- Indices de la tabla `creadores`
---
-ALTER TABLE `creadores`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indices de la tabla `generos`
@@ -161,13 +130,14 @@ ALTER TABLE `juegos`
   ADD PRIMARY KEY (`id`),
   ADD KEY `genero1_id` (`genero1_id`),
   ADD KEY `genero2_id` (`genero2_id`),
-  ADD KEY `creador_id` (`creador_id`);
+  ADD KEY `usuario_id` (`usuario_id`);
 
 --
--- Indices de la tabla `jugadores`
+-- Indices de la tabla `usuarios`
 --
-ALTER TABLE `jugadores`
-  ADD PRIMARY KEY (`id`);
+ALTER TABLE `usuarios`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nombre` (`nombre`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -177,31 +147,25 @@ ALTER TABLE `jugadores`
 -- AUTO_INCREMENT de la tabla `calificaciones`
 --
 ALTER TABLE `calificaciones`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT de la tabla `creadores`
---
-ALTER TABLE `creadores`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `generos`
 --
 ALTER TABLE `generos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `juegos`
 --
 ALTER TABLE `juegos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT de la tabla `jugadores`
+-- AUTO_INCREMENT de la tabla `usuarios`
 --
-ALTER TABLE `jugadores`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+ALTER TABLE `usuarios`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restricciones para tablas volcadas
@@ -211,7 +175,7 @@ ALTER TABLE `jugadores`
 -- Filtros para la tabla `calificaciones`
 --
 ALTER TABLE `calificaciones`
-  ADD CONSTRAINT `calificaciones_ibfk_1` FOREIGN KEY (`jugador_id`) REFERENCES `jugadores` (`id`),
+  ADD CONSTRAINT `calificaciones_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`),
   ADD CONSTRAINT `calificaciones_ibfk_2` FOREIGN KEY (`juego_id`) REFERENCES `juegos` (`id`);
 
 --
@@ -220,7 +184,7 @@ ALTER TABLE `calificaciones`
 ALTER TABLE `juegos`
   ADD CONSTRAINT `juegos_ibfk_1` FOREIGN KEY (`genero1_id`) REFERENCES `generos` (`id`),
   ADD CONSTRAINT `juegos_ibfk_2` FOREIGN KEY (`genero2_id`) REFERENCES `generos` (`id`),
-  ADD CONSTRAINT `juegos_ibfk_3` FOREIGN KEY (`creador_id`) REFERENCES `creadores` (`id`);
+  ADD CONSTRAINT `juegos_ibfk_3` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

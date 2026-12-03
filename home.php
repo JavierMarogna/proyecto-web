@@ -13,9 +13,9 @@ if ($_SESSION["nombre"]==null && $_SESSION["apellido"]==null){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="iconos/carga.gif">
+    <link rel="icon" href="iconos/perfil.gif">
     <link rel="stylesheet" href="estilos/style.css">
-    <title>Document</title>
+    <title>Pagina principal</title>
 </head>
 <?php include'includes/header.php' ?>
 <body>

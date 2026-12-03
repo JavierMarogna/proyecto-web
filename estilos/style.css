@@ -40,6 +40,8 @@ article{
 .boton {
     background-color: rgb(196, 181, 159);
     margin-left: 5px;
+    border-bottom: solid 2px rgb(165, 148, 123);
+    border-right: solid 2px rgb(165, 148, 123);
     border-radius: 3px;
     padding: 3px;
     text-decoration: none;
@@ -47,9 +49,11 @@ article{
 
 .boton:hover {
     background-color: rgba(192, 192, 192, 0.555);
+    border-bottom: solid 2px rgba(161, 161, 161, 0.555);
+    border-right: solid 2px rgb(161, 161, 161, 0.555);
 }
 
-.tex1{
+.tex1 {
     background-color: rgb(200, 183, 171);
     padding: 10px;
 }
