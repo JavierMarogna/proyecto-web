@@ -9,8 +9,7 @@ if ($foto == "") {
     $foto = 'iconos/perfil.gif';
 }
 
-$stmt = mysqli_prepare($conexion,
-'INSERT INTO usuarios (nombre, foto, clave) VALUES (?, ?, ?)');
+$stmt = mysqli_prepare($conexion,'INSERT INTO usuarios (nombre, foto, clave) VALUES (?, ?, ?)');
 mysqli_stmt_bind_param($stmt, 'sss', $nombre, $foto, $hash);
 
 if (!mysqli_stmt_execute($stmt)) {

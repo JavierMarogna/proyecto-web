@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if ($_SESSION["nombre"]==null && $_SESSION["apellido"]==null){
+if ($_SESSION["nombre"]==null && $_SESSION["foto"]==null){
     header('Location: index.php'); 
 }
 ?>
@@ -20,8 +20,8 @@ if ($_SESSION["nombre"]==null && $_SESSION["apellido"]==null){
 <?php include'includes/header.php' ?>
 <body>
     <div class="tex1">
-    nombre:<?php echo $_SESSION["nombre"];?><br>
-    apellido:<?php echo $_SESSION["apellido"];?><br>
+    <p>nombre: <?php echo $_SESSION["nombre"];?> </p><br>
+    <img class="perfil" src=" <?php echo $_SESSION["foto"];?> " alt="Foto"><br>
     </div>
 </body>
 

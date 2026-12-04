@@ -1,28 +1,24 @@
-<?php
+<?php require 'conexion.php';
 session_start();
 
 $email = $_POST["email"];
 $clave = $_POST["clave"];
 
-$usermail="admin@admin.com";
-$userclave="biscocho";
+$stmt = mysqli_prepare($conexion, 'SELECT nombre,clave,foto FROM usuarios WHERE nombre = ?');
+mysqli_stmt_bind_param($stmt, 's', $email);
+mysqli_stmt_execute($stmt);
+$resultado = mysqli_stmt_get_result($stmt);
+$fila  = mysqli_fetch_assoc($resultado);
 
-$clave=trim(htmlspecialchars($clave));
-if(empty($email) or empty($clave))
-{
-     echo "error en las credemciales";
-     exit();
-}
-if($email == $usermail && $clave == $userclave)
-{
-    $_SESSION["nombre"]="Pepe";
-    $_SESSION["apellido"]="grillo";
+if (password_verify($clave, $fila['clave'])) {
+    $_SESSION["nombre"]=$fila['nombre'];
+    $_SESSION["foto"]=$fila['foto'];
     header("Location: home.php");
-    exit();
+    exit;
 }
 else
 {
     header("Location: index.php?error=incorrecto");
-    exit();
+    exit;
 }
 ?>

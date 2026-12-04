@@ -23,11 +23,13 @@ article{
     justify-content: center;
     align-items: center;
     padding: 20px;
-    height: 400px;
+    height: 200px;
     width: 300px;
     margin: auto;
     margin-top: auto;
     margin-bottom: auto;
+    border: solid gray 5px;
+    border-radius: 3px;
     background-color: rgb(216, 227, 235);
 }
 
@@ -63,4 +65,8 @@ article{
   border-left: 4px solid #43a047;
   padding: 10px 14px;
   margin: 16px 0;
+}
+
+.perfil{
+    width: 50px;
 }
