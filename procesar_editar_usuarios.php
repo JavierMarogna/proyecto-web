@@ -1,4 +1,5 @@
-<?php require 'conexion.php';
+<?php require 'guardia.php';
+require 'conexion.php';
 
 $id = $_POST['id'];
 $nombre = $_POST['nombre'];

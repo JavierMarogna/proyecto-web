@@ -10,20 +10,26 @@
     <div id="formulario">
     <form action="login.php" method="post">
         <div>
-            <label>email</label>
-            <input type="text" name="email" placeholder="ingrese un email" required>
+            <label>Usuario</label>
+            <input type="text" name="email" placeholder="ingrese usuario" required>
         </div>
         <div>
-            <label>clave</label>
+            <label>Contraseña</label>
             <input type="password" name="clave" placeholder="ingrese contraseña" required> 
         </div>
-        <input type="submit" value="ingresar">
+        <input type="submit" value="ingresar"><br><br>
+        <a class="boton" href="formulario.php">Crear usuario</a>
     </form>
-    </div>
     <?php
+    $aviso = $_GET['ok'] ?? '';
+
+    if ($aviso === 'guardado') { echo '<p class="aviso">Los cambios se guardaron</p>'; }
+    if ($aviso === 'borrado')  { echo '<p class="aviso">El usuario se borró</p>'; }
+    
     if (isset($_GET['error']) && $_GET['error'] == 'incorrecto') {
-        echo '<p style="color: red">Credenciales incorrectas.</p>';
+        echo '<p style="color: red; background-color: rgb(224, 186, 186); border-radius: 2px;">Credenciales incorrectas</p>';
     }
     ?>
+    </div>
 </body>
 </html>

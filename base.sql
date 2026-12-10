@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 03-12-2026 a las 21:16:47
--- Versión del servidor: 10.11.16-MariaDB
--- Versión de PHP: 8.5.12
+-- Tiempo de generación: 09-12-2026 a las 20:52:41
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -101,9 +101,8 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `nombre`, `foto`, `rol`, `clave`) VALUES
-(1, 'Cyan', 'iconos/perfil.gif', 1, '$2y$12$qz6aKWK92lRczw6U44/T8u9Lv9UAI2LO7ESvf8vlKCh2WuzUgMS3m'),
-(4, 'a', 'iconos/perfil.gif', 0, '$2y$12$mXi7cg9IyBMPaS/ggpFzY.cFY/OVVRLNbxZuWReY47muDXlFgerae'),
-(5, 'as', 'https://www.google.com/search?q=img+html&sca_esv=07fdf34ac10a732f&rlz=1C1PNGE_enAR1119AR1119&sxsrf=AKL5yDiwTO8k0SZFMSlr6hhmGic51Xg6Tg%3A1796318290376&ei=UqQRa5XHFqaQ1sQPv6-G0QU&biw=1657&bih=799&oq=img+&gs_lp=Egxnd3Mtd2l6LXNlcnAiBGltZyAqCggBGIAEGIoFGEMyChAAGIAEGIoFGEMyChAAGIAEGIoFGEMyChAAGIAEGIoFGEMyChAAGIAEGIoFGEMyCxAuGIAEGMcBGNEDMgUQABiABDIHEAAYgAQYCjIFEAAYgAQyBxAAGIAEGAoyBxAAGIAEGApIgyxQ3AZYuRtw', 0, '$2y$12$9p1rb7yLW7Rt0CzW5dAQMuEfKv2NrTQMz1.isf0GsZEZ5uz5iXGdO');
+(1, 'Cyan', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1RzHREmlNklEXUVZfttlwAluYFoDtyKa7iea-C2txdA&s=10', 1, '$2y$12$qz6aKWK92lRczw6U44/T8u9Lv9UAI2LO7ESvf8vlKCh2WuzUgMS3m'),
+(8, 'cebolla', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz6dM1nebQowXayYvLIDPhm63dfa_uT18zId9GikfIWA&s=10', 0, '$2y$10$jgRSsLpf.E6UYyStIt1.tuacRpJub7W6udf/UZiKhUD3u8jjYFw3K');
 
 --
 -- Índices para tablas volcadas
@@ -165,7 +164,7 @@ ALTER TABLE `juegos`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- Restricciones para tablas volcadas

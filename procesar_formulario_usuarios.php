@@ -1,8 +1,9 @@
-<?php require 'conexion.php';
+<?php //require 'guardia.php';
+require 'conexion.php';
 
-$nombre = $_POST['nombre'];
-$foto = $_POST['foto'];
-$clave = $_POST['clave'];
+$nombre = trim($_POST['nombre'] ?? '');
+$foto = trim($_POST['foto'] ?? '');
+$clave = trim($_POST['clave'] ?? '');
 $hash = password_hash($clave, PASSWORD_DEFAULT);
 
 if ($foto == "") {
@@ -16,6 +17,6 @@ if (!mysqli_stmt_execute($stmt)) {
     die('No se pudo guardar: ' . mysqli_stmt_error($stmt));
 }
 
-header('Location: home.php');
+header('Location: index.php');
 exit;
 ?>

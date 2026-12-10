@@ -1,4 +1,5 @@
-<?php require 'conexion.php';
+<?php require 'guardia.php';
+require 'conexion.php';
 
 $id = $_GET['id'];
 
@@ -12,7 +13,7 @@ $fila  = mysqli_fetch_assoc($resultado);
 <p>¿Borrar <strong><?php echo htmlspecialchars($fila['nombre']); ?></strong>?
    Esta acción no se puede deshacer.</p>
 
-<form method="POST" action="procesar_borrar.php">
+<form method="POST" action="procesar_borrar_usuarios.php">
   <input type="hidden" name="id" value="<?php echo $fila['id']; ?>">
   <button>Sí, borrar</button>
 </form>

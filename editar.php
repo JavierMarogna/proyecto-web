@@ -1,4 +1,5 @@
-<?php require 'conexion.php';
+<?php require 'guardia.php';
+require 'conexion.php';
 
 $id = $_GET['id'];
 
@@ -9,7 +10,7 @@ $resultado = mysqli_stmt_get_result($stmt);
 $fila  = mysqli_fetch_assoc($resultado);
 ?>
 
-<form method="POST" action="procesar_editar.php">
+<form method="POST" action="procesar_editar_usuarios.php">
   <input type="hidden" name="id" value="<?php echo $fila['id']; ?>">
 
   <label>Nombre:
@@ -17,7 +18,7 @@ $fila  = mysqli_fetch_assoc($resultado);
   </label>
 
   <label>Foto:
-    <input type="text" name="foto" value="<?php echo htmlspecialchars($fila['foto']); ?>">
+    <input type="url" name="foto" value="<?php echo htmlspecialchars($fila['foto']); ?>">
   </label>
 
   <button>Guardar cambios</button>

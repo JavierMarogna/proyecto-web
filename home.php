@@ -1,12 +1,9 @@
 <?php
-session_start();
+require 'guardia.php';
 
-if ($_SESSION["nombre"]==null && $_SESSION["foto"]==null){
-    header('Location: index.php'); 
-}
+//$nombre_perfil = $_SESSION["nombre"];
+//$foto_perfil = $_SESSION["foto"];
 ?>
-
-<!-- Idea de pagina: -->
 
 <!DOCTYPE html>
 <html lang="es">
@@ -17,12 +14,8 @@ if ($_SESSION["nombre"]==null && $_SESSION["foto"]==null){
     <link rel="stylesheet" href="estilos/style.css">
     <title>Pagina principal</title>
 </head>
-<?php include'includes/header.php' ?>
 <body>
-    <div class="tex1">
-    <p>nombre: <?php echo $_SESSION["nombre"];?> </p><br>
-    <img class="perfil" src=" <?php echo $_SESSION["foto"];?> " alt="Foto"><br>
-    </div>
+    <?php include'includes/header.php' ?>
 </body>
 
 <?php
@@ -31,10 +24,8 @@ $aviso = $_GET['ok'] ?? '';
 if ($aviso === 'guardado') { echo '<p class="aviso">Los cambios se guardaron.</p>'; }
 if ($aviso === 'borrado')  { echo '<p class="aviso">La fila se borró.</p>'; }
 ?>
-
+<div style="display: flex;flex-direction: row;justify-content: space-around;align-items: center;">
 <?php include'cartelera.php'?>
-
-<?php include'formulario.php'?>
-<a href="logout.php">salir</a>
+</div>
 <?php include'includes/footer.php'?>
 </html>
